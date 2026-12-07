@@ -24,8 +24,8 @@ jobs:
       - run: cp .env.example .env && php artisan key:generate
       - run: touch database/database.sqlite && php artisan migrate --seed --force
       - run: vendor/bin/pint --test
-      - run: php artisan test
       - run: npm run build
+      - run: php artisan test
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - run: composer audit
