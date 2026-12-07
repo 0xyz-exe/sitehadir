@@ -46,7 +46,7 @@ class AttendanceController extends Controller
                 'check_in_at' => $now,
             ]);
         } catch (QueryException $exception) {
-            if (!str_contains(strtolower($exception->getMessage()), 'unique')) {
+            if (! str_contains(strtolower($exception->getMessage()), 'unique')) {
                 throw $exception;
             }
 
@@ -66,11 +66,12 @@ class AttendanceController extends Controller
             ->where('check_in_at', '<=', $now)
             ->update(['check_out_at' => $now, 'updated_at' => $now]);
 
-        if (!$updated) {
+        if (! $updated) {
             return back()->with('error', 'Absen pulang gagal. Pastikan sudah absen masuk hari ini dan belum absen pulang.');
         }
 
         $employee = Employee::findOrFail($data['employee_id']);
+
         return back()->with('success', "Absen pulang berhasil: {$employee->full_name} ({$employee->employee_code}).");
     }
 }

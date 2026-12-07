@@ -12,9 +12,32 @@ Sistem presensi karyawan outsourcing berbasis lokasi kerja. Demo assessment deng
 - UI responsif, pesan status, CSRF Laravel.
 - Site penugasan tersalin ke record untuk mempertahankan histori.
 
+## Pemetaan persyaratan
+
+| Persyaratan assessment | Implementasi |
+|---|---|
+| Enam karyawan fiktif, dua site | Seeder `DatabaseSeeder` |
+| Check-in/out, waktu server, site penugasan | `AttendanceController`; timezone `Asia/Jakarta` |
+| Cegah duplikasi harian | unique `(employee_id, attendance_date)` di DB |
+| Filter tanggal/site, reset, empty state | Dashboard presensi |
+| UI responsif | Breakpoints + Playwright pada 320–1440 px |
+| AI disclosure, keamanan, keterbatasan | Bagian keamanan di bawah dan dokumen `SECURITY.md` |
+
 ## Teknologi dan arsitektur
 
 Laravel 13, PHP 8.3+, Blade, CSS, SQLite. `AttendanceController` menangani aksi dan halaman; Eloquent mengakses `employees`, `sites`, `attendances`. Database menerapkan foreign key, unique `(employee_id, attendance_date)`, indeks `(attendance_date, site_id)`. Timestamp ditampilkan dalam WIB.
+
+```mermaid
+erDiagram
+  SITES ||--o{ EMPLOYEES : assigns
+  SITES ||--o{ ATTENDANCES : records
+  EMPLOYEES ||--o{ ATTENDANCES : has
+  SITES { int id PK string name }
+  EMPLOYEES { int id PK string employee_code UK string full_name int site_id FK }
+  ATTENDANCES { int id PK int employee_id FK int site_id FK date attendance_date datetime check_in_at datetime check_out_at }
+```
+
+Schema merinci `created_at`/`updated_at`; attendance unique per employee+date, index date+site.
 
 ## Screenshots
 
@@ -38,7 +61,7 @@ cd sitehadir
 composer install
 cp .env.example .env
 php artisan key:generate
-# Buat database/database.sqlite bila file belum tersedia.
+# Migration membuat SQLite file bila belum ada.
 php artisan migrate --seed
 npm install --ignore-scripts
 npm run build
@@ -56,7 +79,20 @@ npm run build
 npm run e2e
 ```
 
-Hasil lokal (7 Desember 2026): PHPUnit **10 passed, 31 assertions**; Playwright **2 passed** termasuk check-in/out, filter, persistence, ukuran layar 320/375/768/1024/1440 px dan page overflow; production build berhasil; Composer manifest valid; `npm audit --omit=dev` melaporkan 0 vulnerabilities. CI belum berjalan. Clean install belum diverifikasi.
+Hasil lokal (7 Desember 2026): PHPUnit **10 passed, 31 assertions**; Playwright **2 passed** termasuk check-in/out, filter, persistence, ukuran layar 320/375/768/1024/1440 px dan page overflow; production build berhasil.
+
+- `composer validate`: manifest valid.
+- `composer audit`: tidak menemukan advisori kerentanan.
+- `npm audit --omit=dev`: 0 vulnerabilities; `npm ci --ignore-scripts` berhasil.
+- Pint `--test`: passed via `php vendor/laravel/pint/builds/pint --test` setelah merapikan dua format.
+- CI workflow tersedia, belum ada remote run.
+
+## Dokumentasi rujukan
+
+- [Laravel 13 — Migrations](https://laravel.com/docs/13.x/migrations)
+- [Laravel 13 — Validation](https://laravel.com/docs/13.x/validation)
+- [Laravel 13 — CSRF protection](https://laravel.com/docs/13.x/csrf)
+- [Playwright — Documentation](https://playwright.dev/docs/intro)
 
 ## Keamanan dan batasan
 

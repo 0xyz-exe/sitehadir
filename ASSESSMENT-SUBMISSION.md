@@ -2,7 +2,7 @@
 
 ## Question 17 — Project link
 
-- Repository: pending publication approval; local project path is `sitehadir`.
+- Repository: https://github.com/0xyz-exe/sitehadir (publication underway; verify after push).
 - Live demo: none.
 
 ## Question 18 — Penjelasan
@@ -13,5 +13,5 @@ SiteHadir adalah demo sistem presensi karyawan outsourcing pada Site A/B. Dibang
 
 - Durasi development/testing: belum direkam akurat; jangan mengarang angka.
 - Pengujian lokal: 10 PHPUnit tests, 31 assertions passed (7 Dec 2026).
-- Rujukan dokumentasi eksternal yang dikonsultasi: belum dicatat. Kandidat rujukan resmi untuk dibaca/diatribusikan hanya setelah verifikasi: https://laravel.com/docs
+- Rujukan yang dikonsultasi untuk verifikasi: https://laravel.com/docs/13.x/migrations, https://laravel.com/docs/13.x/validation, https://laravel.com/docs/13.x/csrf, https://playwright.dev/docs/intro
 - AI assistance: digunakan dan diizinkan oleh brief.
