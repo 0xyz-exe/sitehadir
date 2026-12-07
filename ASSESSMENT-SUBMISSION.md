@@ -2,7 +2,7 @@
 
 ## Question 17 — Project link
 
-- Repository: https://github.com/0xyz-exe/sitehadir (publication underway; verify after push).
+- Repository: https://github.com/0xyz-exe/sitehadir (publik, akses anonim HTTP 200 terverifikasi).
 - Live demo: none.
 
 ## Question 18 — Penjelasan

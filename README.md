@@ -25,7 +25,7 @@ Sistem presensi karyawan outsourcing berbasis lokasi kerja. Demo assessment deng
 
 ## Teknologi dan arsitektur
 
-Laravel 13, PHP 8.3+, Blade, CSS, SQLite. `AttendanceController` menangani aksi dan halaman; Eloquent mengakses `employees`, `sites`, `attendances`. Database menerapkan foreign key, unique `(employee_id, attendance_date)`, indeks `(attendance_date, site_id)`. Timestamp ditampilkan dalam WIB.
+Laravel 13, PHP 8.4+, Blade, CSS, SQLite. `AttendanceController` menangani aksi dan halaman; Eloquent mengakses `employees`, `sites`, `attendances`. Database menerapkan foreign key, unique `(employee_id, attendance_date)`, indeks `(attendance_date, site_id)`. Timestamp ditampilkan dalam WIB.
 
 ```mermaid
 erDiagram
@@ -53,7 +53,7 @@ Semua gambar di bawah diambil dengan Playwright dari aplikasi lokal yang berjala
 
 ## Instalasi lokal
 
-Prasyarat: PHP 8.3+ (`pdo_sqlite`), Composer 2, Node.js/npm.
+Prasyarat: PHP 8.4+ (`pdo_sqlite`), Composer 2, Node.js/npm.
 
 ```sh
 git clone https://github.com/0xyz-exe/sitehadir.git
