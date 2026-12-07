@@ -1,12 +1,9 @@
-# Task status
+# Status pengerjaan
 
-- [x] Scope existing `sitehadir` project path (new target; no pre-existing sitehadir repo).
-- [x] Implement employee/site/attendance schema, fictional seed data, check-in/out, filters, responsive dashboard.
-- [x] PHPUnit: 10 tests, 31 assertions, passed locally (7 Dec 2026).
-- [x] Fresh migration + seeding.
-- [x] npm install generated package lock; production build passed.
-- [x] Playwright E2E: 2 passed; check-in/out, filters, persistence, 320–1440 px overflow; five local screenshots.
-- [x] Local dependency audit: npm audit --omit=dev, zero vulnerabilities; Composer validate passed.
-- [x] Local tests and migrate/seed passed; CI workflow added (remote CI not run).
-- [ ] Clean install verification and Pint not yet run.
-- [ ] Commit/publish: requested public repo is not yet published.
+- Aplikasi presensi: enam karyawan fiktif, dua lokasi, aturan check-in/out dan constraint unik di database.
+- Filter tanggal/lokasi tervalidasi di server; database tetap mencegah check-in ganda saat request bersamaan.
+- CSS dipisah dari Blade dan dikompilasi oleh Vite; tidak ada JavaScript aplikasi.
+- Tes: PHPUnit 8 lulus (28 assertions); Playwright 2 lulus; lebar 320–1440 px.
+- `composer validate`, `composer audit`, npm audit, Pint, Blade view cache, dan Vite production build lulus.
+- Rilis publik: https://github.com/0xyz-exe/sitehadir
+- Catatan: autentikasi/verifikasi identitas belum tersedia; bukan untuk penggunaan produksi.

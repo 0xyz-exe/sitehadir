@@ -1,9 +1,9 @@
 # Tech stack
 
-- PHP 8.3+ / Laravel 13.45.0 framework, Blade views, Eloquent ORM.
-- SQLite via PDO; migrations and database constraints.
-- Native CSS, semantic HTML; Laravel project uses Vite/NPM tooling.
-- PHPUnit 12 through `php artisan test`.
-- Target timezone: `Asia/Jakarta`.
+- PHP 8.4+; Laravel 13; Blade; Eloquent ORM.
+- SQLite/PDO; versioned migrations, foreign keys, unique constraints.
+- Native CSS compiled by Vite; JavaScript not used in the app.
+- PHPUnit 12; Playwright E2E.
+- Application timezone: `Asia/Jakarta`.
 
-No external APIs, paid services, Redis, or JS framework.
+No external APIs, paid services, Redis, or frontend framework.

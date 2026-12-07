@@ -25,7 +25,7 @@ Sistem presensi karyawan outsourcing berbasis lokasi kerja. Demo assessment deng
 
 ## Teknologi dan arsitektur
 
-Laravel 13, PHP 8.4+, Blade, CSS, SQLite. `AttendanceController` menangani aksi dan halaman; Eloquent mengakses `employees`, `sites`, `attendances`. Database menerapkan foreign key, unique `(employee_id, attendance_date)`, indeks `(attendance_date, site_id)`. Timestamp ditampilkan dalam WIB.
+Laravel 13, PHP 8.4+, Blade, CSS biasa, SQLite. `AttendanceController` menangani aksi dan halaman; Eloquent mengakses `employees`, `sites`, `attendances`. Database menerapkan foreign key, unique `(employee_id, attendance_date)`, indeks `(attendance_date, site_id)`. Timestamp ditampilkan dalam WIB.
 
 ```mermaid
 erDiagram
@@ -63,7 +63,7 @@ cp .env.example .env
 php artisan key:generate
 # Migration membuat SQLite file bila belum ada.
 php artisan migrate --seed
-npm install --ignore-scripts
+npm ci --ignore-scripts
 npm run build
 php artisan serve
 ```
@@ -79,13 +79,13 @@ npm run build
 npm run e2e
 ```
 
-Hasil lokal (7 Desember 2026): PHPUnit **10 passed, 31 assertions**; Playwright **2 passed** termasuk check-in/out, filter, persistence, ukuran layar 320/375/768/1024/1440 px dan page overflow; production build berhasil.
+Verifikasi lokal pasca-rapi: PHPUnit **9 passed, 36 assertions**; Playwright **2 passed**, termasuk check-in/out, filter, persistence, responsif 320/375/768/1024/1440 px dan tanpa overflow; view cache dan production build berhasil.
 
 - `composer validate`: manifest valid.
 - `composer audit`: tidak menemukan advisori kerentanan.
-- `npm audit --omit=dev`: 0 vulnerabilities; `npm ci --ignore-scripts` berhasil.
+- `npm audit`: 0 vulnerabilities; `npm ci --ignore-scripts` berhasil.
 - Pint `--test`: passed via `php vendor/laravel/pint/builds/pint --test` setelah merapikan dua format.
-- CI workflow tersedia, belum ada remote run.
+- CI GitHub Actions terakhir lulus pada commit `f657246`: https://github.com/0xyz-exe/sitehadir/actions/runs/47767691870. Perubahan refactor di worktree ini belum dipush atau diuji oleh CI.
 
 ## Dokumentasi rujukan
 

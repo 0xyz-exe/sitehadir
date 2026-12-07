@@ -24,6 +24,12 @@ class AttendanceTest extends TestCase
         $this->assertSame(2, Site::count());
     }
 
+    public function test_history_rejects_invalid_filters(): void
+    {
+        $this->from('/')->get('/?date=not-a-date')->assertRedirect('/')->assertSessionHasErrors('date');
+        $this->from('/')->get('/?site=999999')->assertRedirect('/')->assertSessionHasErrors('site');
+    }
+
     public function test_employee_can_check_in_and_site_and_time_are_server_generated(): void
     {
         $employee = Employee::first();

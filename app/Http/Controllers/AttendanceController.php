@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Attendance;
 use App\Models\Employee;
 use App\Models\Site;
-use Illuminate\Database\QueryException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,21 +14,30 @@ class AttendanceController extends Controller
 {
     public function index(Request $request): View
     {
-        $date = $request->query('date', now()->toDateString());
-        $siteId = $request->query('site');
-        $query = Attendance::with(['employee', 'site'])->whereDate('attendance_date', $date);
-        if ($siteId) {
-            $query->where('site_id', $siteId);
-        }
+        $filters = $request->validate([
+            'date' => ['sometimes', 'date_format:Y-m-d'],
+            'site' => ['sometimes', 'nullable', 'integer', 'exists:sites,id'],
+        ]);
+        $today = now()->toDateString();
+        $date = $filters['date'] ?? $today;
+        $siteId = $filters['site'] ?? null;
+
+        $attendances = Attendance::with(['employee', 'site'])
+            ->whereDate('attendance_date', $date)
+            ->when($siteId, fn ($query) => $query->where('site_id', $siteId))
+            ->latest('check_in_at')
+            ->get();
 
         return view('attendance.index', [
             'employees' => Employee::with('site')->orderBy('employee_code')->get(),
             'sites' => Site::orderBy('name')->get(),
             'date' => $date,
             'siteId' => $siteId,
-            'attendances' => $query->latest('check_in_at')->get(),
-            'todayCount' => Attendance::whereDate('attendance_date', now()->toDateString())->count(),
-            'checkedOutCount' => Attendance::whereDate('attendance_date', now()->toDateString())->whereNotNull('check_out_at')->count(),
+            'attendances' => $attendances,
+            'todayCount' => Attendance::whereDate('attendance_date', $today)->count(),
+            'checkedOutCount' => Attendance::whereDate('attendance_date', $today)
+                ->whereNotNull('check_out_at')
+                ->count(),
         ]);
     }
 
@@ -45,11 +54,7 @@ class AttendanceController extends Controller
                 'attendance_date' => $now->toDateString(),
                 'check_in_at' => $now,
             ]);
-        } catch (QueryException $exception) {
-            if (! str_contains(strtolower($exception->getMessage()), 'unique')) {
-                throw $exception;
-            }
-
+        } catch (UniqueConstraintViolationException) {
             return back()->with('error', 'Karyawan ini sudah absen masuk hari ini.');
         }
 
